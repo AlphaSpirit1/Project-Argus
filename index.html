@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basketball Stats Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Scoreboard -->
+        <header class="header">
+            <h1>Basketball Stats Tracker</h1>
+            <div class="scoreboard">
+                <div class="score-section home-score">
+                    <div class="team-name" id="homeTeamDisplay">Home Team</div>
+                    <div class="score" id="homeScore">0</div>
+                </div>
+                <div class="score-divider">-</div>
+                <div class="score-section opponent-score">
+                    <div class="team-name" id="opponentTeamDisplay">Opponent</div>
+                    <div class="score" id="opponentScore">0</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <button class="btn btn--primary" onclick="exportToCSV()">
+                📊 Export Stats to CSV
+            </button>
+            <button class="btn btn--secondary" onclick="resetGame()">
+                🔄 Reset Game
+            </button>
+        </div>
+
+        <!-- Team Selector Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTeam('home')" id="homeTab">
+                🏠 Home Team
+            </button>
+            <button class="tab-btn" onclick="switchTeam('opponent')" id="opponentTab">
+                🏀 Opponent Team
+            </button>
+        </div>
+
+        <!-- Home Team Section -->
+        <div id="homeTeamSection" class="team-section active">
+            <!-- Team Name Setup -->
+            <div class="team-setup card">
+                <h3>Team Setup</h3>
+                <div class="form-group">
+                    <label class="form-label">Team Name:</label>
+                    <input type="text" class="form-control" id="homeTeamName" placeholder="Enter team name" value="Home Team">
+                    <button class="btn btn--sm btn--primary" onclick="updateTeamName('home')" style="margin-top: 8px;">Update Name</button>
+                </div>
+            </div>
+
+            <!-- Add Player Form -->
+            <div class="add-player-form card">
+                <h3>Add Player</h3>
+                <div class="player-inputs">
+                    <div class="form-group">
+                        <label class="form-label">Player Name:</label>
+                        <input type="text" class="form-control" id="homePlayerName" placeholder="Enter player name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Jersey #:</label>
+                        <input type="number" class="form-control" id="homePlayerNumber" placeholder="#" min="0" max="99">
+                    </div>
+                </div>
+                <button class="btn btn--primary btn--full-width" onclick="addPlayer('home')">
+                    ➕ Add Player to Roster
+                </button>
+            </div>
+
+            <!-- Player Stats Table -->
+            <div class="stats-container card">
+                <h3>Player Statistics</h3>
+                <div id="homePlayersStats" class="players-stats">
+                    <p class="empty-state">No players added yet. Add players to start tracking stats.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Opponent Team Section -->
+        <div id="opponentTeamSection" class="team-section">
+            <!-- Team Name Setup -->
+            <div class="team-setup card">
+                <h3>Team Setup</h3>
+                <div class="form-group">
+                    <label class="form-label">Team Name:</label>
+                    <input type="text" class="form-control" id="opponentTeamName" placeholder="Enter team name" value="Opponent">
+                    <button class="btn btn--sm btn--primary" onclick="updateTeamName('opponent')" style="margin-top: 8px;">Update Name</button>
+                </div>
+            </div>
+
+            <!-- Quick Score Entry -->
+            <div class="quick-score card">
+                <h3>Quick Score Entry</h3>
+                <p style="color: var(--color-text-secondary); margin-bottom: 16px; font-size: var(--font-size-sm);">Quick add points without detailed stats</p>
+                <div class="quick-score-buttons">
+                    <button class="btn btn--lg" onclick="addOpponentQuickScore(1)">+1 FT</button>
+                    <button class="btn btn--lg" onclick="addOpponentQuickScore(2)">+2 PTS</button>
+                    <button class="btn btn--lg" onclick="addOpponentQuickScore(3)">+3 PTS</button>
+                </div>
+            </div>
+
+            <!-- Add Player Form -->
+            <div class="add-player-form card">
+                <h3>Add Player</h3>
+                <div class="player-inputs">
+                    <div class="form-group">
+                        <label class="form-label">Player Name:</label>
+                        <input type="text" class="form-control" id="opponentPlayerName" placeholder="Enter player name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Jersey #:</label>
+                        <input type="number" class="form-control" id="opponentPlayerNumber" placeholder="#" min="0" max="99">
+                    </div>
+                </div>
+                <button class="btn btn--primary btn--full-width" onclick="addPlayer('opponent')">
+                    ➕ Add Player to Roster
+                </button>
+            </div>
+
+            <!-- Player Stats Table -->
+            <div class="stats-container card">
+                <h3>Player Statistics</h3>
+                <div id="opponentPlayersStats" class="players-stats">
+                    <p class="empty-state">No players added yet. Add players to start tracking stats.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
